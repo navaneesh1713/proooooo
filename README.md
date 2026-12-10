@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lost & Found AI
 
-## Getting Started
+A minimal, hackathon-ready AI-powered Lost & Found platform built with **Next.js (App Router)**, **TypeScript**, and **Tailwind CSS**, ready to push to **GitHub** and deploy on **Vercel** with zero external database setup.
 
-First, run the development server:
+## Features
+- **Intake Agent (`/api/items`)**: Logs lost and found reports with optional photo upload, location, timestamp, and private verification details. Extracts descriptive tags using Gemini multimodal AI (or built-in heuristic fallback).
+- **Autonomous Matching Agent (`/api/match`)**: Compares lost and found reports across category, description/image tags, location, and timestamp to surface ranked matches with confidence scores and reasoning.
+- **Ownership Verification Agent (`/api/verify`)**: Generates targeted verification questions and evaluates claimant answers without exposing private finder details. Issues a recovery handoff code upon verification.
+- **Notifications**: Logs automated status updates for intake, potential matches, and recovery handoff.
 
+## Running Locally
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+Open `http://localhost:3000`.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Optional: Enable Gemini AI
+Create `.env.local` (see `.env.example`) and add:
+```
+GEMINI_API_KEY=your_gemini_api_key
+```
+Without `GEMINI_API_KEY`, the app automatically runs in **Heuristic AI Mode** so all matching and verification flows still work out of the box.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploying to Vercel
+1. Push this repository to GitHub.
+2. Import the repository in [Vercel](https://vercel.com).
+3. (Optional) Add `GEMINI_API_KEY` in Vercel Project Settings → Environment Variables.
+4. Click **Deploy**.
