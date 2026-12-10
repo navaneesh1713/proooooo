@@ -1,5 +1,5 @@
-import LostFoundApp from "@/components/LostFoundApp";
+import CommandCenter from "@/ui/CommandCenter";
 
 export default function Home() {
-  return <LostFoundApp />;
+  return <CommandCenter />;
 }
